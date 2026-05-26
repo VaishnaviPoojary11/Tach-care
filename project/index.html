@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech.Care - Healthcare Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- TOP NAVIGATION BAR -->
+    <header class="top-nav">
+      <div class="nav-left">
+        <div class="logo">
+          <span class="logo-icon">🏥</span>
+          <span class="logo-text">Tech.Care</span>
+        </div>
+        <nav class="main-nav">
+          <button class="nav-tab active" data-tab="overview">Overview</button>
+          <button class="nav-tab" data-tab="patients">Patients</button>
+          <button class="nav-tab" data-tab="schedule">Schedule</button>
+          <button class="nav-tab" data-tab="messages">Messages</button>
+          <button class="nav-tab" data-tab="transactions">Transactions</button>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <button class="icon-btn" aria-label="Settings">⚙️</button>
+        <button class="icon-btn" aria-label="Notifications">🔔</button>
+        <div class="doctor-profile">
+          <img src="assets/images/doctor-avatar.svg" alt="Doctor" class="doctor-avatar-img" />
+          <div class="doctor-info">
+            <p class="doctor-name">Dr. Jose Simmons</p>
+            <p class="doctor-title">General Practitioner</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <!-- LEFT SIDEBAR -->
+      <aside class="sidebar">
+        <div class="search-box">
+          <input type="text" placeholder="Search" id="patientSearch" />
+          <span class="search-icon">🔍</span>
+        </div>
+        <h3 class="sidebar-title">Patients</h3>
+        <ul class="patient-list" id="patientList"></ul>
+      </aside>
+
+      <!-- CENTER CONTENT -->
+      <section class="center-content">
+        <article class="diagnosis-card">
+          <div class="card-header">
+            <h2>Diagnosis History</h2>
+            <div class="dropdown-btn">
+              <span>Last 6 months</span>
+              <span>▼</span>
+            </div>
+          </div>
+          <div class="bp-section">
+            <div class="bp-header">
+              <h3>Blood Pressure</h3>
+              <div class="bp-values">
+                <div class="bp-systolic">
+                  <span class="label">● Systolic</span>
+                  <p id="systolicValue">160</p>
+                  <span class="status">↑ Higher than Average</span>
+                </div>
+                <div class="bp-diastolic">
+                  <span class="label">● Diastolic</span>
+                  <p id="diastolicValue">78</p>
+                  <span class="status">↓ Lower than Average</span>
+                </div>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <canvas id="bpChart"></canvas>
+            </div>
+          </div>
+
+          <div class="metrics-container">
+            <div class="metric-card respiratory">
+              <div class="metric-icon">🫁</div>
+              <h4>Respiratory Rate</h4>
+              <p class="metric-value">20 bpm</p>
+              <span class="metric-status">Normal</span>
+            </div>
+            <div class="metric-card temperature">
+              <div class="metric-icon">🌡️</div>
+              <h4>Temperature</h4>
+              <p class="metric-value">98.6°F</p>
+              <span class="metric-status">Normal</span>
+            </div>
+            <div class="metric-card heart">
+              <div class="metric-icon">❤️</div>
+              <h4>Heart Rate</h4>
+              <p class="metric-value">78 bpm</p>
+              <span class="metric-status">↓ Lower than Average</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="diagnostics-card">
+          <h3>Diagnostic List</h3>
+          <div class="table-wrapper">
+            <table class="diagnostics-table">
+              <thead>
+                <tr>
+                  <th>Problem/Diagnosis</th>
+                  <th>Description</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="diagnosticsTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- RIGHT SIDEBAR -->
+      <aside class="right-sidebar">
+        <article class="profile-card">
+          <img src="assets/images/profile.svg" alt="Jessica Taylor" class="profile-pic" />
+          <h2>Jessica Taylor</h2>
+          
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="info-icon">📅</span>
+              <div>
+                <p class="info-label">Date Of Birth</p>
+                <p class="info-value" id="profileDob">August 23, 1996</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">👤</span>
+              <div>
+                <p class="info-label">Gender</p>
+                <p class="info-value" id="profileGender">Female</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">☎️</span>
+              <div>
+                <p class="info-label">Contact Info.</p>
+                <p class="info-value" id="profileContact">(415) 555-1234</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">🚨</span>
+              <div>
+                <p class="info-label">Emergency Contacts</p>
+                <p class="info-value" id="profileEmergency">(415) 555-5678</p>
+              </div>
+            </div>
+            <div class="info-row">
+              <span class="info-icon">🛡️</span>
+              <div>
+                <p class="info-label">Insurance Provider</p>
+                <p class="info-value" id="profileInsurance">Sunrise Health Assurance</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="show-all-btn">Show All Information</button>
+        </article>
+
+        <article class="lab-results-card">
+          <h3>Lab Results</h3>
+          <div class="lab-items">
+            <div class="lab-item">
+              <span class="lab-name">Blood Tests</span>
+              <button class="download-btn" title="Download">⬇</button>
+            </div>
+            <div class="lab-item">
+              <span class="lab-name">CT Scans</span>
+              <button class="download-btn" title="Download">⬇</button>
+            </div>
+            <div class="lab-item">
+              <span class="lab-name">Radiology Reports</span>
+              <button class="download-btn" title="Download">⬇</button>
+            </div>
+            <div class="lab-item">
+              <span class="lab-name">X-Rays</span>
+              <button class="download-btn" title="Download">⬇</button>
+            </div>
+            <div class="lab-item">
+              <span class="lab-name">Urine Test</span>
+              <button class="download-btn" title="Download">⬇</button>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </div>
+
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="spinner"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

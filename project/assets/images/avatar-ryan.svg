@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <radialGradient id="skin-ryan" cx="40%" cy="40%">
+      <stop offset="0%" style="stop-color:#daa891;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#c48870;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="hair-ryan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#5a4535;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3d2b22;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="80" height="80" fill="#f0f4f8" rx="12"/>
+  <ellipse cx="40" cy="24" rx="17" ry="20" fill="url(#hair-ryan)"/>
+  <ellipse cx="40" cy="40" rx="15" ry="18" fill="url(#skin-ryan)"/>
+  <circle cx="33" cy="36" r="2.5" fill="#3a2821"/>
+  <circle cx="47" cy="36" r="2.5" fill="#3a2821"/>
+  <line x1="40" y1="38" x2="40" y2="45" stroke="#a87454" stroke-width="1"/>
+  <path d="M 36 48 Q 40 51 44 48" stroke="#8b5d44" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>
